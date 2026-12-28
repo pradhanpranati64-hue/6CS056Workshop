@@ -2,7 +2,6 @@
 
 namespace App\Http\Requests;
 
-use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
 class UpdateCourseRequest extends FormRequest
@@ -16,7 +15,7 @@ class UpdateCourseRequest extends FormRequest
     {
         return [
             'name' => 'required|string|max:255',
-            'description' => 'nullable|string',
+            'description' => 'required|string',
             'duration' => 'required|integer|min:1',
             'fee' => 'required|numeric|min:0|max:99999999',
             'difficulty' => 'required|in:Easy,Medium,Hard',

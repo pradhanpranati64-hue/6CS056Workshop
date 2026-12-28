@@ -4,7 +4,6 @@ use App\Enums\TeamRole;
 use App\Models\Team;
 use App\Models\TeamInvitation;
 use App\Models\User;
-use Inertia\Testing\AssertableInertia as Assert;
 
 test('registration screen can be rendered', function () {
     $response = $this->get(route('register'));
@@ -26,11 +25,11 @@ test('registration screen includes team invitation context', function () {
     $response = $this->get(route('register', ['invitation' => $invitation->code]));
 
     $response->assertOk();
-    $response->assertInertia(fn (Assert $page) => $page
-        ->component('auth/register')
-        ->where('teamInvitation.code', $invitation->code)
-        ->where('teamInvitation.teamName', 'Laravel Team'),
-    );
+    $response->assertViewIs('auth.register');
+    $response->assertViewHas('teamInvitation', fn ($context) => $context === [
+        'code' => $invitation->code,
+        'teamName' => 'Laravel Team',
+    ]);
 });
 
 test('new users can register', function () {
