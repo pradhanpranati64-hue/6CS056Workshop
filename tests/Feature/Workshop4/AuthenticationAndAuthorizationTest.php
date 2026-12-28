@@ -148,7 +148,8 @@ test('administrators can list and manage courses belonging to other users', func
 
     $this->actingAs($admin);
     $this->get(route('courses.index'))->assertOk()->assertSee('Owner Course');
-    $this->get(route('students.index'))->assertOk()->assertSee('Institute Student');
+    $this->get(route('students.index'))->assertOk()->assertSee('Loading students...');
+    $this->getJson(route('students.data'))->assertOk()->assertJsonFragment(['name' => 'Institute Student']);
     $this->get(route('courses.show', $course))->assertOk();
     $this->put(route('courses.update', $course), [
         'name' => 'Admin Updated Course',
@@ -186,7 +187,8 @@ test('students are shared between authenticated users', function () {
     ]);
 
     $this->actingAs($anotherUser);
-    $this->get(route('students.index'))->assertOk()->assertSee('Shared Student');
+    $this->get(route('students.index'))->assertOk()->assertSee('Loading students...');
+    $this->getJson(route('students.data'))->assertOk()->assertJsonFragment(['name' => 'Shared Student']);
     $this->get(route('students.show', $student))->assertOk();
     $this->put(route('students.update', $student), [
         'name' => 'Updated Shared Student',
